@@ -1,73 +1,102 @@
-# React + TypeScript + Vite
+# MGS Vault Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend da aplicação **MGS Vault**, desenvolvido com **React**, **Tailwind CSS**, **Lucide React** e **Axios** para integração com o backend de criptografia.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tecnologias
 
-## React Compiler
+* React 19.x
+* Tailwind CSS 4.x
+* Lucide React (ícones)
+* Axios (para requisições HTTP)
+* Vite (bundler e dev server)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* Interface única para encriptar e desencriptar mensagens
+* Envio de mensagens para backend via Axios
+* Visualização de mensagens criptografadas e descriptografadas
+* Layout responsivo com Tailwind CSS
+* Footer com links do GitHub e LinkedIn com ícones do Lucide React
+* Exibição de uma imagem de exemplo do projeto
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Configuração
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Pré-requisitos
+
+* Node.js >=18
+* NPM
+* Navegador moderno
+
+### Como rodar
+
+```bash
+git clone <seu-repo-frontend-url>
+cd mgs-vault-frontend
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+A aplicação estará disponível em: `http://localhost:5173`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+> Certifique-se de que o backend esteja rodando em `http://localhost:8080`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Estrutura da Aplicação
+
+* **App.tsx**: componente principal com as seções de encriptar e desencriptar
+* **index.css**: configuração do Tailwind CSS
+* **main.tsx**: ponto de entrada da aplicação
+* **assets/example.png**: imagem de exemplo (para referência no GitHub)
+
+### Componentes principais
+
+1. **Encriptador**
+
+   * Input de mensagem
+   * Input de senha
+   * Botão para enviar a mensagem para `/api/crypto/encrypt`
+   * Campo para exibir resultado
+
+2. **Desencriptador**
+
+   * Input de mensagem criptografada
+   * Input de senha
+   * Botão para enviar a mensagem para `/api/crypto/decrypt`
+   * Campo para exibir resultado
+
+3. **Footer**
+
+   * Links do GitHub e LinkedIn com ícones do Lucide React
+
+4. **Imagem de exemplo**
+
+   * Exibida como link para o repositório do GitHub, mostrando como a aplicação se apresenta:
+
+<br>
+
+[![Screenshot](https://github.com/luiz01204/msgVault-frontend/blob/main/src/assets/example.png)](https://github.com/seuusuario/mgsvault-frontend/blob/main/assets/example.png)
+
+<br>
+
+---
+
+## Integração com Backend
+
+* **Axios** é usado para enviar requisições POST para o backend:
+
+```ts
+const res = await axios.post('http://localhost:8080/api/crypto/encrypt', {
+  message: encryptMessage,
+  password: encryptPassword
+});
 ```
+
+* Configurar CORS no backend é essencial para que o front possa consumir a API.
+
